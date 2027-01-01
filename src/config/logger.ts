@@ -12,5 +12,7 @@ export const logger = pino({
     ],
     censor: '[redacted]',
   },
-  ...(env.NODE_ENV === 'development' && { transport: { target: 'pino-pretty' } }),
+  // Only in a local terminal: pino-pretty is a dev dependency and is missing on hosted servers.
+  ...(env.NODE_ENV === 'development' &&
+    process.stdout.isTTY && { transport: { target: 'pino-pretty' } }),
 });
