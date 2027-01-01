@@ -110,6 +110,9 @@
           },
           "expiresInSeconds": {
             "type": "integer"
+          },
+          "devCode": {
+            "type": "string"
           }
         },
         "required": [

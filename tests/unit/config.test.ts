@@ -13,6 +13,16 @@ describe('environment', () => {
     expect(problems({ NODE_ENV: 'production' })).toContain('SMS_PROVIDER');
   });
 
+  it('shows codes on screen only when asked, and never in production or with real SMS', () => {
+    expect(envSchema.parse(valid).SHOW_OTP_ON_SCREEN).toBe(false);
+    const SHOW_OTP_ON_SCREEN = 'true';
+    expect(problems({ SHOW_OTP_ON_SCREEN })).toEqual([]);
+    expect(problems({ SHOW_OTP_ON_SCREEN, NODE_ENV: 'production' })).toContain(
+      'SHOW_OTP_ON_SCREEN',
+    );
+    expect(problems({ SHOW_OTP_ON_SCREEN, SMS_PROVIDER: 'msg91' })).toContain('SHOW_OTP_ON_SCREEN');
+  });
+
   it('requires MSG91 credentials when selected', () => {
     expect(problems({ SMS_PROVIDER: 'msg91', MSG91_AUTH_KEY: '' })).toEqual([
       'MSG91_AUTH_KEY',

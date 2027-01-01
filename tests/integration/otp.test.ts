@@ -1,4 +1,5 @@
 import request from 'supertest';
+import { env } from '../../src/config/env';
 import { smsProvider } from '../../src/integrations/sms';
 import { OtpChallengeModel, SessionModel } from '../../src/modules/auth/auth.model';
 import { UserModel } from '../../src/modules/users/users.model';
@@ -18,6 +19,15 @@ describe('OTP request', () => {
     expect(sms).toHaveBeenCalledWith(PHONE, expect.stringMatching(/^\d{6}$/));
     const challenge = await OtpChallengeModel.findOne().lean().orFail();
     expect(challenge.codeHash).not.toContain(sms.mock.lastCall?.[1]);
+  });
+
+  it('returns the code only when it is turned on for testing', async () => {
+    const sms = jest.spyOn(smsProvider, 'sendOtp').mockResolvedValue();
+    const hidden = await requestOtp(PHONE).expect(200);
+    expect(hidden.body).not.toHaveProperty('data.devCode');
+    jest.replaceProperty(env, 'SHOW_OTP_ON_SCREEN', true);
+    const shown = await requestOtp('9876543211').expect(200);
+    expect(shown.body).toHaveProperty('data.devCode', sms.mock.lastCall?.[1]);
   });
 
   it('rejects an invalid number', async () => {

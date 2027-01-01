@@ -7,6 +7,7 @@ import {
   REFRESH_TOKEN_TTL_MS,
   OTP_LENGTH,
 } from '../../config/constants';
+import { env } from '../../config/env';
 import { logger } from '../../config/logger';
 import { smsProvider } from '../../integrations/sms';
 import { AppError, forbidden, notFound, tooManyRequests, unauthorized } from '../../utils/AppError';
@@ -55,6 +56,7 @@ export async function requestOtp(phone: string) {
   return {
     resendAfterSeconds: OTP_RESEND_COOLDOWN_MS / 1000,
     expiresInSeconds: OTP_TTL_MS / 1000,
+    ...(env.SHOW_OTP_ON_SCREEN && { devCode: code }),
   };
 }
 

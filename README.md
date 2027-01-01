@@ -25,6 +25,8 @@ receipts, notifications, live updates, and reports on visitors, collections and 
 
 The API runs at `http://localhost:4000`, with interactive docs at `/api/v1/docs`. With
 `SMS_PROVIDER=console`, sign-in codes are printed in this terminal instead of being sent.
+To also show them in the apps while testing, set `SHOW_OTP_ON_SCREEN=true`. Anyone who can reach the API can
+then sign in as anyone, so use it only on your own network. Production refuses it.
 
 ## Creating the first platform admin
 

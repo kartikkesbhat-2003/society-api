@@ -25,6 +25,7 @@ export const envSchema = z
     PRIVACY_POLICY_VERSION: z.string().min(1),
     PRIVACY_POLICY_URL: z.url(),
     SMS_PROVIDER: z.enum(['console', 'msg91']).default('console'),
+    SHOW_OTP_ON_SCREEN: z.stringbool().default(false),
     MSG91_AUTH_KEY: optionalText,
     MSG91_OTP_TEMPLATE_ID: optionalText,
     MSG91_OTP_VARIABLE: z.string().min(1).default('otp'),
@@ -66,6 +67,12 @@ export const envSchema = z
     }
     if (env.NODE_ENV === 'production' && env.SMS_PROVIDER === 'console') {
       fail('SMS_PROVIDER', 'the console provider is not allowed in production');
+    }
+    if (
+      env.SHOW_OTP_ON_SCREEN &&
+      (env.NODE_ENV === 'production' || env.SMS_PROVIDER !== 'console')
+    ) {
+      fail('SHOW_OTP_ON_SCREEN', 'is only allowed in development, with the console SMS provider');
     }
     if (env.SMS_PROVIDER === 'msg91') {
       if (!env.MSG91_AUTH_KEY) fail('MSG91_AUTH_KEY', 'is required for msg91');

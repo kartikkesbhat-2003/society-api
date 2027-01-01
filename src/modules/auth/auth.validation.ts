@@ -21,6 +21,8 @@ export type RefreshBody = z.output<typeof refreshSchema>;
 export const otpRequestedSchema = z.object({
   resendAfterSeconds: z.number().int(),
   expiresInSeconds: z.number().int(),
+  /** The code itself. Only with SHOW_OTP_ON_SCREEN, which production refuses. */
+  devCode: z.string().optional(),
 });
 
 export const authTokensSchema = z.object({
